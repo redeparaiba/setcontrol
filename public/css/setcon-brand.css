@@ -1,0 +1,1806 @@
+/**
+ * SetCon — Brand Kit CSS
+ * Baseado em public/setcon_brandkit_completo.html
+ * Primário #1A56DB · ink #080E1A · superfície #F4F6FA
+ */
+
+:root {
+  /* Paleta azul */
+  --sc-blue-900: #0A2E6E;
+  --sc-blue-800: #0C3D8F;
+  --sc-blue-700: #1045AF;
+  --sc-blue-600: #1A56DB;
+  --sc-blue-500: #2B6FF5;
+  --sc-blue-400: #5B90F8;
+  --sc-blue-300: #93B9FB;
+  --sc-blue-200: #C5D9FD;
+  --sc-blue-100: #E3EDFE;
+  --sc-blue-50:  #F0F6FF;
+
+  /* Paleta ink (neutros) */
+  --sc-ink-900: #080E1A;
+  --sc-ink-800: #0D1525;
+  --sc-ink-700: #1A2540;
+  --sc-ink-600: #2C3A5A;
+  --sc-ink-500: #3D5080;
+  --sc-ink-400: #6B7FA8;
+  --sc-ink-300: #9AAAC8;
+  --sc-ink-200: #C5CFDF;
+  --sc-ink-100: #E2E7F0;
+  --sc-ink-50:  #F4F6FA;
+
+  /* Semânticas */
+  --sc-green-600: #0F7B52;
+  --sc-green-100: #D1FAE5;
+  --sc-green-text: #065F46;
+  --sc-amber-600: #B45309;
+  --sc-amber-100: #FEF3C7;
+  --sc-amber-text: #92400E;
+  --sc-red-600: #DC2626;
+  --sc-red-100: #FEE2E2;
+  --sc-red-text: #991B1B;
+
+  /* Atalhos legados */
+  --sc-primary: #1A56DB;
+  --sc-primary-hover: #1045AF;
+  --sc-primary-active: #0C3D8F;
+  --sc-primary-soft: #E3EDFE;
+  --sc-primary-light: #2B6FF5;
+  --sc-black: #0D1525;
+  --sc-surface: #F4F6FA;
+  --sc-focus-ring: rgba(43,111,245,0.15);
+
+  /* Tipografia */
+  --sc-font: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sc-mono: 'DM Mono', 'Consolas', monospace;
+
+  /* Radius */
+  --sc-radius-sm: 6px;
+  --sc-radius-md: 10px;
+  --sc-radius-lg: 16px;
+  --sc-radius-xl: 24px;
+
+  /* Sombras */
+  --sc-shadow-sm: 0 1px 3px rgba(8,14,26,0.06), 0 1px 2px rgba(8,14,26,0.04);
+  --sc-shadow-md: 0 4px 16px rgba(8,14,26,0.08), 0 2px 6px rgba(8,14,26,0.05);
+  --sc-shadow-lg: 0 12px 40px rgba(8,14,26,0.12), 0 4px 16px rgba(8,14,26,0.07);
+  --sc-shadow-xl: 0 24px 64px rgba(8,14,26,0.16), 0 8px 24px rgba(8,14,26,0.10);
+}
+
+/* ═══ TIPOGRAFIA GLOBAL ═══ */
+
+body,
+.wrapper,
+.login-page,
+.register-page {
+  font-family: var(--sc-font);
+}
+
+/* ═══ FUNDO E SUPERFÍCIES ═══ */
+
+body,
+.content-wrapper {
+  background-color: var(--sc-surface);
+}
+
+/* ═══ SIDEBAR ═══ */
+
+.main-sidebar .nav.nav-sidebar {
+  min-width: 0;
+}
+
+.main-sidebar[class*="sidebar-dark-"],
+.main-sidebar[class*="sidebar-dark-"]::before {
+  background-color: var(--sc-ink-900) !important;
+}
+
+[class*="sidebar-dark"] .brand-link {
+  border-bottom-color: rgba(255,255,255,0.07);
+  padding: 14px 12px;
+  transition: background-color 0.2s ease;
+}
+
+[class*="sidebar-dark"] .brand-link:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+[class*="sidebar-dark"] .user-panel {
+  border-bottom-color: rgba(255,255,255,0.1);
+}
+
+.equipment-item-row{
+  padding: .5rem!important; 
+  border-radius: 0!important; 
+  background: #ecebf3!important;
+}
+
+.nav-sidebar .nav-link {
+  border-radius: var(--sc-radius-sm);
+  font-size: 13px;
+  transition: background 0.2s ease, color 0.2s ease;
+  margin: 2px 8px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  /* Evita texto/ícone forçando largura mínima maior que a sidebar */
+  min-width: 0;
+}
+
+.nav-sidebar .nav-item > .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav-sidebar .nav-link .nav-icon {
+  width: 1.6rem;
+  text-align: center;
+  margin-right: 0.5rem;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Reforço visual: sem barra horizontal customizada do OverlayScrollbars */
+.main-sidebar .os-scrollbar-horizontal {
+  display: none !important;
+}
+
+.main-sidebar .os-scrollbar-corner {
+  display: none !important;
+}
+
+.main-sidebar .sidebar,
+.main-sidebar .os-host,
+.main-sidebar .os-viewport,
+.main-sidebar .os-content {
+  overflow-x: hidden !important;
+  max-width: 100%;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
+.sidebar-light-primary .nav-sidebar > .nav-item > .nav-link.active {
+  background-color: rgba(43,111,245,0.15) !important;
+  color: var(--sc-blue-300) !important;
+  font-weight: 500;
+  border-left: 3px solid var(--sc-blue-400);
+  padding-left: 12px;
+}
+
+/* Sidebar section headers */
+.nav-sidebar .nav-header {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sc-ink-400);
+  padding: 16px 20px 8px;
+}
+
+/* Sidebar treeview animation */
+.nav-sidebar .nav-treeview {
+  transition: max-height 0.3s ease;
+}
+
+.nav-sidebar .nav-treeview .nav-link {
+  font-size: 12.5px;
+  padding: 8px 12px 8px 24px;
+}
+
+.sidebar-dark-primary .nav-sidebar.nav-legacy > .nav-item > .nav-link.active,
+.sidebar-light-primary .nav-sidebar.nav-legacy > .nav-item > .nav-link.active {
+  border-color: var(--sc-primary) !important;
+}
+
+/* Wordmark sidebar */
+.main-sidebar .brand-text.font-weight-light {
+  font-weight: 400;
+}
+
+.main-sidebar .setcon-wordmark {
+  color: rgba(255,255,255,0.92);
+  font-weight: 400;
+}
+
+.main-sidebar .setcon-wordmark b {
+  font-weight: 600;
+  color: #fff;
+}
+
+.main-sidebar .setcon-wordmark-accent {
+  font-weight: 300;
+  color: var(--sc-blue-300);
+  margin-left: 1px;
+}
+
+/* Topnav */
+.navbar-light.navbar-white .navbar-brand .setcon-wordmark,
+.layout-top-nav .navbar-brand .setcon-wordmark {
+  color: var(--sc-black);
+}
+
+.navbar-light.navbar-white .navbar-brand .setcon-wordmark b,
+.layout-top-nav .navbar-brand .setcon-wordmark b {
+  font-weight: 600;
+  color: var(--sc-black);
+}
+
+.navbar-light.navbar-white .navbar-brand .setcon-wordmark-accent,
+.layout-top-nav .navbar-brand .setcon-wordmark-accent {
+  font-weight: 300;
+  color: var(--sc-primary);
+}
+
+/* Wordmark em auth */
+.login-logo .setcon-wordmark,
+.register-logo .setcon-wordmark {
+  color: var(--sc-black);
+}
+
+.login-logo .setcon-wordmark b,
+.register-logo .setcon-wordmark b {
+  font-weight: 600;
+  color: var(--sc-black);
+}
+
+.login-logo .setcon-wordmark-accent,
+.register-logo .setcon-wordmark-accent {
+  font-weight: 300;
+  color: var(--sc-primary);
+}
+
+/* Ícone da marca */
+.setcon-brand-icon {
+  width: auto;
+  border-radius: 12px !important;
+  opacity: 1 !important;
+}
+
+.brand-link .setcon-brand-icon {
+  max-height: 33px;
+}
+
+.setcon-navbar {
+  border-bottom: 1px solid rgba(0,0,0,0.08) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ═══ CONTENT HEADER MODERNO ═══ */
+
+.content-header {
+  padding: 10px 0.5rem 10px;
+}
+
+.content-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--sc-ink-900);
+  letter-spacing: -0.02em;
+}
+
+/* ═══ INPUTS E FORMULÁRIOS ═══ */
+
+.form-control {
+  border: 1.5px solid var(--sc-ink-200);
+  border-radius: var(--sc-radius-md);
+  font-family: var(--sc-font);
+  font-size: 14px;
+  color: var(--sc-ink-900);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.form-control:focus {
+  border-color: var(--sc-blue-500);
+  box-shadow: 0 0 0 3px rgba(43,111,245,0.1);
+}
+
+.form-control::placeholder {
+  color: var(--sc-ink-300);
+}
+
+.custom-select {
+  border: 1.5px solid var(--sc-ink-200);
+  border-radius: var(--sc-radius-md);
+  font-size: 14px;
+  color: var(--sc-ink-900);
+  padding: 11px 14px;
+}
+
+.custom-select:focus {
+  border-color: var(--sc-blue-500);
+  box-shadow: 0 0 0 3px rgba(43,111,245,0.1);
+}
+
+textarea.form-control {
+  min-height: 90px;
+  line-height: 1.6;
+}
+
+label,
+.control-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sc-ink-600);
+  letter-spacing: 0.01em;
+}
+
+/* Admin — configurações: alinhar rótulo ao switch (label global 12px desvia do trilho BS/AdminLTE) */
+.sc-settings-form-wrap .custom-control.custom-switch {
+  min-height: 1.75rem;
+}
+
+.custom-optional .custom-control-label{
+  margin-top: -8px;
+}
+.sc-settings-form-wrap .custom-switch .custom-control-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--sc-ink-900);
+  line-height: 1.25;
+  cursor: pointer;
+  margin-bottom: 0;
+  /* Compensa o top do “thumb” (~0.25rem + 2px) para alinhar baseline ao centro visual do switch */
+  padding-top: 0.3125rem;
+}
+
+/* ═══ BOTÕES ═══ */
+
+.btn {
+  font-family: var(--sc-font);
+  border-radius: var(--sc-radius-md);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Ripple-like subtle effect */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btn:active::after {
+  width: 200px;
+  height: 200px;
+  opacity: 1;
+  transition: 0s;
+}
+
+/* Button icon spacing */
+.btn i.fas,
+.btn i.far,
+.btn i.fab {
+  transition: transform 0.2s ease;
+}
+
+.btn:hover i.fas,
+.btn:hover i.far,
+.btn:hover i.fab {
+  transform: scale(1.1);
+}
+
+/* Action buttons in tables */
+td .btn-sm {
+  border-radius: var(--sc-radius-sm);
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+td .btn-sm + .btn-sm {
+  margin-left: 4px;
+}
+
+.btn-primary {
+  background-color: var(--sc-blue-600);
+  border-color: var(--sc-blue-600);
+  box-shadow: 0 2px 8px rgba(26,86,219,0.3);
+}
+
+.btn-primary:hover {
+  background-color: var(--sc-blue-700);
+  border-color: var(--sc-blue-700);
+  box-shadow: 0 4px 16px rgba(26,86,219,0.35);
+}
+
+.btn-primary:focus,
+.btn-primary.focus {
+  box-shadow: 0 0 0 0.2rem var(--sc-focus-ring);
+}
+
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn-primary:not(:disabled):not(.disabled).active,
+.show > .btn-primary.dropdown-toggle {
+  background-color: var(--sc-primary-active);
+  border-color: var(--sc-primary-active);
+}
+
+.btn-primary:active {
+  transform: scale(0.99);
+}
+
+.btn-primary.disabled,
+.btn-primary:disabled {
+  background-color: var(--sc-primary);
+  border-color: var(--sc-primary);
+}
+
+.btn-outline-primary {
+  color: var(--sc-blue-600);
+  border: 1.5px solid var(--sc-blue-200);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--sc-blue-600);
+  border-color: var(--sc-blue-600);
+  color: #fff;
+}
+
+.btn-outline-primary:focus,
+.btn-outline-primary.focus {
+  box-shadow: 0 0 0 0.2rem var(--sc-focus-ring);
+}
+
+.btn-outline-primary:not(:disabled):not(.disabled):active,
+.btn-outline-primary:not(:disabled):not(.disabled).active,
+.show > .btn-outline-primary.dropdown-toggle {
+  background-color: var(--sc-primary-active);
+  border-color: var(--sc-primary-active);
+}
+
+.btn-secondary,
+.btn-default {
+  background: var(--sc-ink-50);
+  color: var(--sc-ink-600);
+  border: 1.5px solid var(--sc-ink-100);
+}
+
+.btn-secondary:hover,
+.btn-default:hover {
+  background: var(--sc-ink-100);
+  color: var(--sc-ink-700);
+}
+
+.btn-danger {
+  background-color: var(--sc-red-600);
+  border-color: var(--sc-red-600);
+}
+
+.btn-success {
+  background-color: var(--sc-green-600);
+  border-color: var(--sc-green-600);
+}
+
+.btn-warning {
+  background-color: var(--sc-amber-600);
+  border-color: var(--sc-amber-600);
+  color: #fff;
+}
+
+/* ═══ CARDS ═══ */
+
+.card {
+  border-radius: var(--sc-radius-lg);
+  border: 1px solid var(--sc-ink-100);
+  box-shadow: var(--sc-shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  box-shadow: var(--sc-shadow-md);
+}
+
+.card-outline.card-primary {
+  border-top: 3px solid var(--sc-blue-600);
+}
+
+.card-outline.card-info {
+  border-top: 3px solid #0891B2;
+}
+
+.card-outline.card-success {
+  border-top: 3px solid var(--sc-green-600);
+}
+
+.card-outline.card-danger {
+  border-top: 3px solid var(--sc-red-600);
+}
+
+.card-outline.card-warning {
+  border-top: 3px solid var(--sc-amber-600);
+}
+
+.card-primary:not(.card-outline) > .card-header {
+  background: linear-gradient(135deg, #2B6FF5 0%, #1A56DB 100%);
+}
+
+.card-header {
+  border-bottom: 1px solid var(--sc-ink-100);
+  padding: 0.85rem 1.25rem;
+}
+
+.card-header .card-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--sc-ink-700);
+  letter-spacing: -0.01em;
+}
+
+.card-footer {
+  background-color: var(--sc-ink-50);
+  border-top: 1px solid var(--sc-ink-100);
+}
+
+.card-footer a:not(.btn) {
+  color: var(--sc-blue-600);
+  font-weight: 500;
+  font-size: 13px;
+  transition: color 0.15s ease;
+}
+
+.card-footer a:not(.btn):hover {
+  color: var(--sc-blue-800);
+  text-decoration: none;
+}
+
+/* Filtros no cabeçalho do card (lista admin): mesma altura entre texto, select e botão */
+.card-header form.sc-card-header-filters.row .form-control,
+.card-header form.sc-card-header-filters.row .btn {
+  min-height: calc(1.5em + 0.75rem + 2px);
+  box-sizing: border-box;
+}
+
+.card-header form.sc-card-header-filters.row .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Admin — lista de setores: ações alinhadas à direita (inclusive mobile) e área tocável */
+.sc-sector-index-table .sc-sector-index-actions-heading,
+.sc-sector-index-table .sc-sector-index-actions {
+  text-align: right;
+  vertical-align: middle;
+}
+
+.sc-sector-index-table .sc-sector-index-actions .d-inline-flex {
+  justify-content: flex-end;
+}
+
+@media (max-width: 767.98px) {
+  .sc-sector-index-table .sc-sector-index-actions .btn {
+    min-width: 44px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Admin — lista de categorias: ações à direita (inclusive mobile) e área tocável */
+.sc-category-index-table .sc-category-index-actions-heading,
+.sc-category-index-table .sc-category-index-actions {
+  text-align: right;
+  vertical-align: middle;
+}
+
+.sc-category-index-table .sc-category-index-actions .d-inline-flex {
+  justify-content: flex-end;
+}
+
+@media (max-width: 767.98px) {
+  .sc-category-index-table .sc-category-index-actions .btn {
+    min-width: 44px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Admin — lista de usuários: ações à direita e área tocável no mobile */
+.sc-user-index-table .sc-user-index-actions-heading,
+.sc-user-index-table .sc-user-index-actions {
+  text-align: right;
+  vertical-align: middle;
+}
+
+.sc-user-index-table .sc-user-index-actions .d-inline-flex {
+  justify-content: flex-end;
+}
+
+@media (max-width: 767.98px) {
+  .sc-user-index-table .sc-user-index-actions .btn {
+    min-width: 44px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Admin — lista de problemas reportados: ações à direita e toque no mobile */
+.sc-issue-report-index-table .sc-issue-report-index-actions-heading,
+.sc-issue-report-index-table .sc-issue-report-index-actions {
+  text-align: right;
+  vertical-align: middle;
+}
+
+.sc-issue-report-index-table .sc-issue-report-index-actions .d-inline-flex {
+  justify-content: flex-end;
+}
+
+@media (max-width: 767.98px) {
+  .sc-issue-report-index-table .sc-issue-report-index-actions .btn {
+    min-width: 44px;
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Formulário categoria — grade de ícones (Font Awesome) */
+.sc-category-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+.sc-category-icon-option {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  font-size: 1rem;
+}
+
+/* ═══ BADGES (pill + dot, brand kit) ═══ */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 12px;
+}
+
+.badge:empty {
+  display: none;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.badge-success,
+.badge.badge-success {
+  background-color: var(--sc-green-100) !important;
+  color: var(--sc-green-text) !important;
+}
+
+.badge-success::before,
+.badge.badge-success::before {
+  background: var(--sc-green-600);
+  opacity: 1;
+}
+
+.badge-primary,
+.badge.badge-primary,
+.badge-info,
+.badge.badge-info,
+.bg-info.badge {
+  background-color: var(--sc-blue-100) !important;
+  color: var(--sc-blue-800) !important;
+}
+
+.badge-primary::before,
+.badge.badge-primary::before,
+.badge-info::before,
+.badge.badge-info::before,
+.bg-info.badge::before {
+  background: var(--sc-blue-600);
+  opacity: 1;
+}
+
+.badge-warning,
+.badge.badge-warning {
+  background-color: var(--sc-amber-100) !important;
+  color: var(--sc-amber-text) !important;
+}
+
+.badge-warning::before,
+.badge.badge-warning::before {
+  background: var(--sc-amber-600);
+  opacity: 1;
+}
+
+.badge-danger,
+.badge.badge-danger {
+  background-color: var(--sc-red-100) !important;
+  color: var(--sc-red-text) !important;
+}
+
+.badge-danger::before,
+.badge.badge-danger::before {
+  background: var(--sc-red-600);
+  opacity: 1;
+}
+
+.badge-secondary,
+.badge.badge-secondary {
+  background-color: var(--sc-ink-100) !important;
+  color: var(--sc-ink-600) !important;
+}
+
+.badge-secondary::before,
+.badge.badge-secondary::before {
+  background: var(--sc-ink-400);
+  opacity: 1;
+}
+
+.bg-success.badge {
+  background-color: var(--sc-green-100) !important;
+  color: var(--sc-green-text) !important;
+}
+
+.bg-success.badge::before {
+  background: var(--sc-green-600);
+  opacity: 1;
+}
+
+.badge-dark,
+.badge.badge-dark {
+  background-color: var(--sc-ink-700) !important;
+  color: #fff !important;
+}
+
+.badge-dark::before,
+.badge.badge-dark::before {
+  background: #fff;
+  opacity: 0.35;
+}
+
+/* Badges com cor inline (kits/categorias): sem dot extra */
+.badge[style*="background"]::before {
+  display: none;
+}
+
+/* ═══ ALERTAS ═══ */
+
+.alert {
+  border-radius: var(--sc-radius-md);
+  border-width: 1px;
+  font-size: 13px;
+}
+
+.alert-success {
+  background: var(--sc-green-100);
+  border-color: #A7F3D0;
+  color: var(--sc-green-text);
+}
+
+.alert-info {
+  background: var(--sc-blue-100);
+  border-color: var(--sc-blue-200);
+  color: #0C3D8F;
+}
+
+.alert-info a:not(.btn),
+.alert-info .alert-link {
+  color: var(--sc-blue-900);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.alert-info a:not(.btn):hover,
+.alert-info a:not(.btn):focus,
+.alert-info .alert-link:hover,
+.alert-info .alert-link:focus {
+  color: var(--sc-ink-900);
+  text-decoration: underline;
+}
+
+.alert-warning {
+  background: var(--sc-amber-100);
+  border-color: #FDE68A;
+  color: var(--sc-amber-text);
+}
+
+.alert-danger {
+  background: var(--sc-red-100);
+  border-color: #FECACA;
+  color: var(--sc-red-text);
+}
+
+/* ═══ BG UTILITIES ═══ */
+
+.bg-primary,
+.label-primary {
+  background-color: var(--sc-primary) !important;
+}
+
+.text-primary {
+  color: var(--sc-primary) !important;
+}
+
+.border-primary {
+  border-color: var(--sc-primary) !important;
+}
+
+/* ═══ PAGINAÇÃO ═══ */
+
+.page-item.active .page-link {
+  background-color: var(--sc-primary);
+  border-color: var(--sc-primary);
+}
+
+.page-link {
+  color: var(--sc-primary);
+}
+
+.page-link:hover {
+  color: var(--sc-primary-hover);
+}
+
+/* ═══ NAV PILLS ═══ */
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  background-color: var(--sc-primary);
+}
+
+/* ═══ CHECKBOXES / RADIOS ═══ */
+
+.custom-control-input:checked ~ .custom-control-label::before {
+  border-color: var(--sc-primary);
+  background-color: var(--sc-primary);
+}
+
+.custom-checkbox .custom-control-input:indeterminate ~ .custom-control-label::before {
+  border-color: var(--sc-primary);
+  background-color: var(--sc-primary);
+}
+
+.icheck-primary > input:first-child:not(:checked):not(:disabled):hover + label::before,
+.icheck-primary > input:first-child:not(:checked):not(:disabled):hover + input[type="hidden"] + label::before,
+.icheck-primary > input:first-child:not(:checked):not(:disabled):focus + label::before,
+.icheck-primary > input:first-child:not(:checked):not(:disabled):focus + input[type="hidden"] + label::before {
+  border-color: var(--sc-primary);
+}
+
+.icheck-primary > input:first-child:checked + label::before,
+.icheck-primary > input:first-child:checked + input[type="hidden"] + label::before {
+  background-color: var(--sc-primary);
+  border-color: var(--sc-primary);
+}
+
+/* ═══ FORM CONTROL FOCUS ═══ */
+
+.custom-range::-webkit-slider-thumb {
+  background-color: var(--sc-primary);
+}
+
+.custom-range::-moz-range-thumb {
+  background-color: var(--sc-primary);
+}
+
+/* ═══ LIST GROUP ═══ */
+
+.list-group-item-primary {
+  color: #0f2f7a;
+  background-color: var(--sc-primary-soft);
+}
+
+/* ═══ SMALL BOX / INFO BOX ═══ */
+
+.small-box {
+  border-radius: var(--sc-radius-lg);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: var(--sc-shadow-sm);
+  border: none;
+}
+
+.small-box:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sc-shadow-lg);
+}
+
+.small-box .inner {
+  padding: 20px 20px 10px;
+}
+
+.small-box .inner h3 {
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+
+.small-box .inner p {
+  font-weight: 500;
+  opacity: 0.9;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.small-box .icon {
+  transition: transform 0.3s ease;
+}
+
+.small-box:hover .icon {
+  transform: scale(1.15) rotate(-5deg);
+}
+
+.small-box .small-box-footer {
+  background: rgba(0, 0, 0, 0.08);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 20px;
+  transition: background 0.2s ease;
+}
+
+.small-box:hover .small-box-footer {
+  background: rgba(0, 0, 0, 0.14);
+}
+
+/* Modern gradient backgrounds for small-boxes */
+.small-box.bg-info {
+  background: linear-gradient(135deg, #2B6FF5 0%, #1A56DB 100%) !important;
+}
+
+.small-box.bg-success {
+  background: linear-gradient(135deg, #10B981 0%, #0F7B52 100%) !important;
+}
+
+.small-box.bg-warning {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+}
+
+.small-box.bg-danger {
+  background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+}
+
+/* Info-box modernization */
+.info-box {
+  border-radius: var(--sc-radius-lg);
+  box-shadow: var(--sc-shadow-sm);
+  border: 1px solid var(--sc-ink-100);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  min-height: 90px;
+  overflow: hidden;
+}
+
+.info-box:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sc-shadow-md);
+}
+
+.info-box .info-box-icon {
+  border-radius: var(--sc-radius-lg) 0 0 var(--sc-radius-lg);
+  width: 80px;
+  font-size: 1.6rem;
+  transition: transform 0.3s ease;
+}
+
+.info-box:hover .info-box-icon {
+  transform: scale(1.05);
+}
+
+.info-box .info-box-icon.bg-info {
+  background: linear-gradient(135deg, #2B6FF5 0%, #1A56DB 100%) !important;
+}
+
+.info-box .info-box-icon.bg-success {
+  background: linear-gradient(135deg, #10B981 0%, #0F7B52 100%) !important;
+}
+
+.info-box .info-box-icon.bg-warning {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%) !important;
+}
+
+.info-box .info-box-icon.bg-primary {
+  background: linear-gradient(135deg, #2B6FF5 0%, #1A56DB 100%) !important;
+}
+
+.info-box-content {
+  padding: 12px 15px;
+}
+
+.info-box-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sc-ink-400);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.info-box-number {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--sc-ink-900);
+  letter-spacing: -0.02em;
+}
+
+.small-box.bg-primary,
+.bg-primary.small-box {
+  background: linear-gradient(135deg, #2B6FF5 0%, #1A56DB 100%) !important;
+}
+
+.info-box .bg-primary {
+  background-color: var(--sc-primary) !important;
+}
+
+.progress-bar.bg-primary {
+  background-color: var(--sc-primary) !important;
+}
+
+/* ═══ DROPDOWN ═══ */
+
+.dropdown-item.active,
+.dropdown-item:active {
+  background-color: var(--sc-primary);
+}
+
+/* ═══ LOGIN PAGE (fundo claro; split escuro é só no HTML custom) ═══ */
+
+.login-page,
+.register-page {
+  background-color: var(--sc-ink-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* Esconde o card padrão do AdminLTE quando usamos layout custom */
+.sc-login-custom .login-box {
+  display: none;
+}
+
+
+[class*=sidebar-dark-] .nav-treeview>.nav-item>.nav-link.active, [class*=sidebar-dark-] .nav-treeview>.nav-item>.nav-link.active:focus, [class*=sidebar-dark-] .nav-treeview>.nav-item>.nav-link.active:hover {
+  background-color: rgba(255, 255, 255, .1);
+  color: #fff;
+}
+
+/* ═══ Toggle Equipamento / Kit — mesma largura (reserva, relatório problema, etc.) ═══ */
+.sc-reservation-type-toggle,
+#reservation-form .btn-group.btn-group-toggle.w-100,
+#issue-report-form .btn-group.btn-group-toggle.w-100 {
+  display: flex !important;
+  width: 100%;
+  align-items: stretch;
+}
+
+/* Dois botões em exatamente metade da linha cada (flex igual + basis 0 evita largura por conteúdo) */
+.sc-reservation-type-toggle > label.btn,
+#reservation-form .btn-group.btn-group-toggle.w-100 > label.btn,
+#issue-report-form .btn-group.btn-group-toggle.w-100 > label.btn {
+  flex: 1 1 0;
+  min-width: 0;
+  box-sizing: border-box;
+  text-align: center;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  line-height: 1.25;
+}
+
+/* ═══ Lista de kits (home + kits/index) — cartão compartilhado ═══ */
+
+.sc-kit-list-card {
+  border-radius: var(--sc-radius-lg);
+  box-shadow: var(--sc-shadow-sm);
+  border: 1px solid var(--sc-ink-100);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.sc-kit-list-card:hover {
+  box-shadow: var(--sc-shadow-md);
+  transform: translateY(-2px);
+}
+
+.sc-kit-list-card .card-header {
+  border-bottom: 1px solid var(--sc-ink-100);
+}
+
+.sc-kit-list-card .card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  background-color: var(--sc-ink-50);
+  border-top: 1px solid var(--sc-ink-100);
+}
+
+/* ═══ TABELAS MODERNIZADAS ═══ */
+
+.table {
+  font-size: 13.5px;
+}
+
+.table thead th {
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sc-ink-400);
+  border-bottom-width: 2px;
+  border-bottom-color: var(--sc-ink-100);
+  padding: 12px 16px;
+  white-space: nowrap;
+}
+
+.table tbody td {
+  padding: 12px 16px;
+  vertical-align: middle;
+  border-top-color: var(--sc-ink-100);
+  color: var(--sc-ink-700);
+  transition: background-color 0.15s ease;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(244, 246, 250, 0.5);
+}
+
+.table-hover tbody tr:hover {
+  background-color: var(--sc-blue-50) !important;
+}
+
+.table tbody td strong {
+  color: var(--sc-ink-900);
+  font-weight: 600;
+}
+
+/* Tabelas com linhas navegáveis (tr[data-href]); JS: initTableRowNavigation em public/js/custom.js */
+
+table.table-rows-navigate tbody tr[data-href],
+table.table-rows-navigate tbody tr[data-url] {
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+table.table-rows-navigate tbody tr[data-href]:hover,
+table.table-rows-navigate tbody tr[data-url]:hover {
+  background-color: var(--sc-blue-50) !important;
+}
+
+table.table-rows-navigate tbody tr[data-href]:active,
+table.table-rows-navigate tbody tr[data-url]:active {
+  transform: scale(0.998);
+}
+
+/* Admin — listagem de kits (cards): rodapé com ações legíveis e espaçamento */
+.sc-kit-index-card-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.sc-kit-index-card-footer .sc-kit-index-footer-delete-form .btn {
+  width: 100%;
+}
+
+@media (min-width: 576px) {
+  .sc-kit-index-card-footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sc-kit-index-card-footer .sc-kit-index-footer-btn {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .sc-kit-index-card-footer .sc-kit-index-footer-delete-form {
+    flex: 1 1 auto;
+    min-width: 120px;
+  }
+
+  .sc-kit-index-card-footer .sc-kit-index-footer-delete-form .btn {
+    width: 100%;
+  }
+}
+
+/* Linha do tempo (reserva — sidebar): remove borda no último item */
+.sc-reservation-timeline-list li:last-child {
+  border-bottom: 0 !important;
+}
+
+/* Admin — editar kit: mesma altura visual entre input de quantidade e botão Remover (.form-control BS) */
+.sc-kit-edit-equipment-row .sc-kit-edit-remove-btn {
+  min-height: calc(1.5em + 0.75rem + 2px);
+  box-sizing: border-box;
+}
+
+/* Admin — detalhe de problema: cabeçalho e rodapé (empilhado no mobile) */
+.sc-issue-report-main-card .card-header .card-title {
+  float: none;
+}
+
+@media (max-width: 767.98px) {
+  .sc-issue-report-main-footer > .sc-issue-report-footer-form,
+  .sc-issue-report-main-footer > button.sc-issue-report-footer-btn,
+  .sc-issue-report-main-footer > a.sc-issue-report-footer-btn {
+    margin-bottom: 0.5rem;
+  }
+
+  .sc-issue-report-main-footer > *:last-child {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .sc-issue-report-main-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .sc-issue-report-main-footer .sc-issue-report-footer-form {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    margin-right: 0.5rem;
+  }
+
+  .sc-issue-report-main-footer .sc-issue-report-footer-btn {
+    width: auto !important;
+    margin-bottom: 0.5rem;
+    margin-right: 0.5rem;
+  }
+
+  .sc-issue-report-main-footer .btn-block {
+    width: auto !important;
+  }
+}
+
+/* Admin — novo equipamento: área de upload da foto */
+.sc-equipment-photo-upload {
+  border-color: var(--sc-ink-100) !important;
+  background-color: var(--sc-ink-50) !important;
+}
+
+.sc-equipment-photo-preview-img {
+  max-height: 120px;
+  max-width: min(100%, 200px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.sc-equipment-photo-hints {
+  line-height: 1.5;
+}
+
+/* ═══ MODAL MODERNO ═══ */
+
+.modal-content {
+  border-radius: var(--sc-radius-lg);
+  border: none;
+  box-shadow: var(--sc-shadow-xl);
+  overflow: hidden;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--sc-ink-100);
+  padding: 16px 20px;
+}
+
+.modal-header .modal-title {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.modal-body {
+  padding: 20px;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--sc-ink-100);
+  padding: 16px 20px;
+}
+
+.modal.fade .modal-dialog {
+  transition: transform 0.25s ease-out, opacity 0.2s ease;
+}
+
+/* ═══ LIST GROUP MODERNO ═══ */
+
+.list-group-item {
+  border-color: var(--sc-ink-100);
+  padding: 14px 18px;
+  transition: background-color 0.15s ease;
+}
+
+.list-group-item:hover {
+  background-color: var(--sc-blue-50);
+}
+
+.list-group-flush .list-group-item:first-child {
+  border-top: none;
+}
+
+/* ═══ EMPTY STATES ═══ */
+
+.text-center.text-muted i.fa-3x,
+.text-center.text-muted i.fa-2x {
+  opacity: 0.4;
+  margin-bottom: 12px;
+}
+
+.text-center.text-muted p {
+  font-size: 14px;
+  color: var(--sc-ink-400);
+}
+
+/* ═══ PAGINAÇÃO MODERNA ═══ */
+
+.pagination {
+  gap: 4px;
+}
+
+.page-item .page-link {
+  border-radius: var(--sc-radius-sm) !important;
+  border: 1px solid var(--sc-ink-100);
+  color: var(--sc-ink-600);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  transition: all 0.2s ease;
+}
+
+.page-item .page-link:hover {
+  background-color: var(--sc-blue-50);
+  border-color: var(--sc-blue-200);
+  color: var(--sc-blue-600);
+  transform: translateY(-1px);
+}
+
+.page-item.active .page-link {
+  background: linear-gradient(135deg, #2B6FF5 0%, #1A56DB 100%);
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(26, 86, 219, 0.3);
+}
+
+/* ═══ SCROLL SUAVE E ANIMAÇÕES DE ENTRADA ═══ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fade-in para cards ao carregar */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content > .row {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+.content > .row:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.content > .row:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.content > .row:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
+/* ═══ OUTLINE BUTTONS MODERNOS ═══ */
+
+.btn-outline-info {
+  color: #0891B2;
+  border: 1.5px solid #CFFAFE;
+}
+
+.btn-outline-info:hover {
+  background-color: #0891B2;
+  border-color: #0891B2;
+  color: #fff;
+}
+
+.btn-outline-success {
+  color: var(--sc-green-600);
+  border: 1.5px solid var(--sc-green-100);
+}
+
+.btn-outline-success:hover {
+  background-color: var(--sc-green-600);
+  border-color: var(--sc-green-600);
+  color: #fff;
+}
+
+.btn-outline-warning {
+  color: var(--sc-amber-600);
+  border: 1.5px solid var(--sc-amber-100);
+}
+
+.btn-outline-warning:hover {
+  background-color: var(--sc-amber-600);
+  border-color: var(--sc-amber-600);
+  color: #fff;
+}
+
+.btn-outline-danger {
+  color: var(--sc-red-600);
+  border: 1.5px solid var(--sc-red-100);
+}
+
+.btn-outline-danger:hover {
+  background-color: var(--sc-red-600);
+  border-color: var(--sc-red-600);
+  color: #fff;
+}
+
+/* ═══ BLOCK BUTTONS MODERNOS ═══ */
+
+.btn-block {
+  text-align: left;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+}
+
+.btn-block i {
+  width: 24px;
+  text-align: center;
+}
+
+/* ═══ TOOLTIP / POPOVER ═══ */
+
+.tooltip-inner {
+  border-radius: var(--sc-radius-sm);
+  font-family: var(--sc-font);
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+/* ═══ DROPDOWN MODERNO ═══ */
+
+.dropdown-menu {
+  border-radius: var(--sc-radius-md);
+  border: 1px solid var(--sc-ink-100);
+  box-shadow: var(--sc-shadow-lg);
+  padding: 6px;
+  animation: fadeInUp 0.15s ease;
+}
+
+.dropdown-item {
+  border-radius: var(--sc-radius-sm);
+  font-size: 13px;
+  padding: 8px 14px;
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-item:hover {
+  background-color: var(--sc-blue-50);
+  color: var(--sc-blue-700);
+}
+
+/* ═══ SCROLLBAR CUSTOMIZADA ═══ */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--sc-ink-200);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--sc-ink-300);
+}
+
+/* ═══ SELEÇÃO DE TEXTO ═══ */
+
+::selection {
+  background-color: var(--sc-blue-100);
+  color: var(--sc-blue-900);
+}
+
+/* ═══ FOCUS VISIBLE (acessibilidade moderna) ═══ */
+
+:focus-visible {
+  outline: 2px solid var(--sc-blue-400);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ═══ RESPONSIVIDADE MOBILE (< 576px) — relatório responsividade ═══ */
+
+@media (max-width: 576px) {
+
+  /* Content header: empilhar título + botão */
+  .content-header .d-flex {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 0.5rem;
+  }
+
+  /* Faixa de ações (ex.: Voltar | Editar): manter em linha nas extremidades */
+  .content-header .d-flex.sc-content-header-actions {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100%;
+    max-width: 100%;
+    gap: 0.75rem;
+  }
+
+  /* Card header: empilhar título + card-tools */
+  .card-header {
+    flex-wrap: wrap;
+  }
+  .card-header .card-tools {
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+
+  /* Paginação touch-friendly */
+  .pagination .page-link {
+    padding: 10px 14px;
+    font-size: 14px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Badges: sem dot em mobile */
+  .badge::before {
+    display: none;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+
+  /*
+   * Modais no mobile: limitar à altura da tela; cabeçalho/rodapé fixos na “dobra”
+   * e apenas o corpo com scroll (vale para todos os .modal Bootstrap/AdminLTE).
+   */
+  .modal-dialog {
+    margin: 0.5rem auto;
+    max-width: calc(100% - 1rem);
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+    min-height: 0;
+    display: flex;
+    align-items: center;
+  }
+  .modal-dialog .modal-content {
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+    min-height: 0;
+    width: 100%;
+    border-radius: var(--sc-radius-md, 0.25rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-dialog .modal-header,
+  .modal-dialog .modal-footer {
+    flex-shrink: 0;
+  }
+  .modal-dialog .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .modal-footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .modal-footer .btn,
+  .modal-footer form {
+    width: 100%;
+  }
+  .modal-footer .btn {
+    margin: 0;
+  }
+  .modal-footer form .btn {
+    width: 100%;
+  }
+
+  /*
+   * Confirmação: cancelar + ação na mesma linha, 50% / 50% (melhor em telas estreitas).
+   */
+  .modal-footer.sc-modal-footer-split {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: stretch;
+    gap: 0.5rem;
+  }
+
+  .modal-footer.sc-modal-footer-split > .btn,
+  .modal-footer.sc-modal-footer-split > form {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto !important;
+    max-width: none;
+    margin: 0;
+  }
+
+  .modal-footer.sc-modal-footer-split form .btn {
+    width: 100%;
+  }
+
+  .modal-header .close {
+    padding: 16px;
+    margin: -8px -8px -8px auto;
+    opacity: 1;
+  }
+
+  /* Card footer: botões full-width */
+  .card-footer .btn + .btn {
+    margin-top: 8px;
+    margin-left: 0 !important;
+  }
+  .card-footer .btn {
+    display: block;
+    width: 100%;
+  }
+
+  /* Rodapé kits index: já usa gap no flex; evita margem dupla */
+  .card-footer.sc-kit-index-card-footer .btn + .btn {
+    margin-top: 0 !important;
+  }
+
+  /* Editar kit: evita zoom iOS ao focar select/qtd; espaço entre linhas */
+  .sc-kit-edit-equipment-row select.form-control,
+  .sc-kit-edit-equipment-row input[type="number"].form-control {
+    font-size: 16px;
+  }
+
+  /* Small boxes dashboard */
+  .small-box .inner h3 { font-size: 24px; }
+  .small-box .inner p { font-size: 12px; }
+
+  /* Tabelas de detalhe: empilhar label/valor */
+  .table-borderless th,
+  .table-borderless td {
+    display: block;
+    width: 100% !important;
+    padding: 2px 12px;
+    box-sizing: border-box;
+  }
+  .table-borderless th {
+    color: var(--sc-ink-400);
+    font-size: 12px;
+    padding-top: 12px;
+  }
+  .table-borderless tr {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  /* Detalhe: manter duas colunas (rótulo | valor), ex.: equipamento show */
+  .table-borderless.sc-table-detail-2col th,
+  .table-borderless.sc-table-detail-2col td {
+    display: table-cell !important;
+    width: auto !important;
+    vertical-align: top;
+  }
+  .table-borderless.sc-table-detail-2col th {
+    color: inherit;
+    font-size: inherit;
+    padding-top: 0.5rem;
+    white-space: nowrap;
+  }
+  .table-borderless.sc-table-detail-2col tr {
+    display: table-row;
+    margin-bottom: 0;
+  }
+
+  /* Toggle Equipamento/Kit: 50% / 50% em linha (altura touch-friendly) */
+  .sc-reservation-type-toggle > label.btn,
+  #reservation-form .btn-group.btn-group-toggle.w-100 > label.btn,
+  #issue-report-form .btn-group.btn-group-toggle.w-100 > label.btn {
+    min-height: 3rem;
+    font-size: 0.9rem;
+  }
+
+  /* Filtros em card-header */
+  .card-header .row > [class*="col-md-"] {
+    margin-bottom: 0.5rem;
+  }
+
+  /* Lista de itens com botões (home equipamentos) */
+  .list-group-item.d-flex {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px;
+  }
+
+  /* Switches nas configurações — área de toque sem desalinhamento label/track */
+  .sc-settings-form-wrap .custom-control.custom-switch {
+    min-height: 44px;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .sc-settings-form-wrap .custom-switch .custom-control-label {
+    padding-top: 0;
+    padding-bottom: 0;
+    line-height: 1.4;
+  }
+
+  /* Timeline detalhe reserva */
+  .timeline::before {
+    left: 20px;
+  }
+  .timeline > div > .timeline-item {
+    margin-left: 50px;
+    margin-right: 0;
+  }
+  .timeline > div > i,
+  .timeline > div > .fas {
+    left: 8px;
+  }
+
+  /* Rodapé de ação sticky (formulários longos admin) */
+  .sc-mobile-sticky-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
+    background: #fff;
+    border-top: 1px solid var(--sc-ink-100);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.05);
+  }
+}
+
